@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <div class="logo">Gasolero de Lujo</div>
+            <ul class="menu">
+                <li><a href="#" class="active">INICIO</a></li>
+                <li><a href="#paquetes">PAQUETES</a></li>
+                <li><a href="#reseñas">RESEÑAS</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <button id="cart-toggle-btn" class="cart-btn">
+                    🛒 Carrito (<span id="cart-count">0</span>)
+                </button>
+                <div id="cart-dropdown" class="cart-dropdown hidden">
+                    <h3>Tu Carrito</h3>
+                    <ul id="cart-items-list">
+                        <li class="empty-cart-msg">El carrito está vacío</li>
+                    </ul>
+                    <div class="cart-total-container">
+                        <strong>Total: $<span id="cart-total-val">0</span></strong>
+                    </div>
+                    <button id="checkout-btn" class="btn btn-checkout">Confirmar Reserva</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>PAQUETES DE VIAJES</h1>
+            <p>Nuestros mejores vuelos y hospedajes al mejor precio</p>
+            <a href="#paquetes" class="btn">Ver paquetes</a>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <section id="paquetes" class="products-section">
+            <h2>Nuestros Destinos Disponibles</h2>
+            <p class="subtitle">Cargados en tiempo real</p>
+            
+            <div id="loading-indicator" class="loading">Cargando destinos de ensueño...</div>
+            <div id="products-flexbox" class="products-flexbox"></div>
+        </section>
+
+        <section id="reseñas" class="reviews-section">
+            <h2>Lo que dicen nuestros viajeros</h2>
+            <p class="subtitle">Experiencias de nuestros clientes</p>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Esta es mi primera vez eligiendo esta compañia y la verdad el viaje a Rio fue buenisimooo!!, esa escapada que realice fue buena, RECOMENDADISIMO."</p>
+                    <h4 class="review-author">- Desire E., Buenos Aires</h4>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"No me convencia las opciones y cuando los contacte para un itinerario a Italia fue la mejor opcion ya que fueron eficientes y respondian rapido fue el mejor viaje que hice."</p>
+                    <h4 class="review-author">- Lautaro M., Corrientes</h4>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Realize un pedido para viajar con mi pareja a Cancun y la verdad me sorprendio entre las elecciones de hotel y los guias fue insuperable la verdad que la pase muy bien, super recomiendo."</p>
+                    <h4 class="review-author">- Anna S., Corrientes</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact-section">
+            <div class="contact-wrapper">
+                <div class="contact-info-block">
+                    <h2>¿Te gustaria mas información o un nuevo itinerario?</h2>
+                    <p>Déjanos tus datos y un asesor experto diseñará el itinerario ideal según tu presupuesto y preferencias.</p>
+                    <ul class="contact-details">
+                        <li>📍 Solis 637, CABA</li>
+                        <li>📞 +54 11 2888-3384</li>
+                        <li>✉️ soporte@gasolerodelujo.com</li>
+                    </ul>
+                </div>
+                
+                <form id="contact-form" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej. Cosme Fulanito">
+                        <span class="error-msg" id="error-nombre">El nombre es requerido.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                        <span class="error-msg" id="error-email">Por favor, introduce un correo electrónico válido.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje o Consulta *</label>
+                        <textarea id="mensaje" name="mensaje" required rows="4" placeholder="Cuéntanos a dónde te gustaría viajar..."></textarea>
+                        <span class="error-msg" id="error-mensaje">El mensaje no puede estar vacío.</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">Enviar Solicitud</button>
+                    <div id="form-success-msg" class="success-alert hidden">¡Formulario enviado con éxito! Nos comunicaremos pronto.</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Travel Manager Agent - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
